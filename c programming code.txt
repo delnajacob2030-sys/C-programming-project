@@ -1,0 +1,122 @@
+/* STUDENT GRADE TRACKER */
+/* Maximum 50 students; 3 subjects */
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 50
+
+struct Student
+{
+    int rollNo;
+    char name[50];
+    float maths;
+    float physics;
+    float chemistry;
+    float total;
+};
+
+struct Student students[MAX];
+int count = 0;
+
+/* Add a new student record */
+void addStudent()
+{
+    int roll, i;
+    float m, p, c;
+
+    if (count == MAX)
+    {
+        printf("\nRecord limit reached!\n");
+        return;
+    }
+
+    printf("\nEnter roll number: ");
+    scanf("%d", &roll);
+
+    /* Check for duplicate roll number */
+    for (i = 0; i < count; i++)
+    {
+        if (students[i].rollNo == roll)
+        {
+            printf("This roll number already exists.\n");
+            return;
+        }
+    }
+printf("Enter student name: ");
+    scanf(" %49[^\n]", students[count].name);
+    printf("Enter Mathematics mark (0-100): ");
+    scanf("%f", &m);
+    printf("Enter Physics mark (0-100): ");
+    scanf("%f", &p);
+    printf("Enter Chemistry mark (0-100): ");
+    scanf("%f", &c);
+    if (m < 0 || m > 100 || p < 0 || p > 100 || c < 0 || c > 100) {
+        printf("Invalid marks! Record not saved.\n");
+        return;
+    }
+    students[count].rollNo = roll;
+    students[count].maths = m;
+    students[count].physics = p;
+    students[count].chemistry = c;
+    students[count].total = m + p + c;
+    count++;
+    printf("Student record added successfully!\n");
+}
+void viewStudents() {
+    int i;
+    if (count == 0) {
+        printf("\nNo student records found.\n");
+        return;
+    }
+printf("\n----- ALL STUDENTS -----\n");
+    for (i = 0; i < count; i++) {
+        printf("\nRoll Number : %d\n", students[i].rollNo);
+        printf("Name        : %s\n", students[i].name);
+        printf("Mathematics : %.2f\n", students[i].maths);
+        printf("Physics     : %.2f\n", students[i].physics);
+        printf("Chemistry   : %.2f\n", students[i].chemistry);
+        printf("Total       : %.2f / 300\n", students[i].total);
+    }
+}
+void searchStudent() {
+    int roll, i, found = 0;
+    if (count == 0) {
+        printf("\nNo student records found.\n");
+        return;
+    }
+    printf("\nEnter roll number to search: ");
+    scanf("%d", &roll);
+    for (i = 0; i < count; i++) {
+        if (students[i].rollNo == roll) {
+            printf("\nStudent found!\n");
+            printf("Roll Number : %d\n", students[i].rollNo);
+            printf("Name        : %s\n", students[i].name);
+            printf("Total       : %.2f / 300\n", students[i].total);
+            found = 1;
+            break;
+        }
+    }
+if (found == 0) {
+        printf("Student not found.\n");
+    }
+}
+int main() {
+    int choice;
+    do {
+        printf("\n===== STUDENT GRADE TRACKER =====\n");
+        printf("1. Add Student\n");
+        printf("2. View All Students\n");
+        printf("3. Search Student\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: addStudent(); break;
+            case 2: viewStudents(); break;
+            case 3: searchStudent(); break;
+            case 4: printf("Thank you! Program closed.\n"); break;
+            default: printf("Invalid choice. Try again.\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
